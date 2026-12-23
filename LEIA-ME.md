@@ -116,8 +116,10 @@ master e já está no ar desde 12/10; o segundo é a versão COMIC.
 
 1. Na pasta principal, guardar o que está sem commit (é igual ao primeiro
    commit da branch; conferir com `git diff --stat comic-simples~1` antes)
-   e trocar de branch. As fotos de `site/images/` ficam, porque o git as
-   ignora:
+   e trocar de branch. O `git diff --stat comic-simples~1` deve listar só
+   os 6 arquivos que na master ainda não estão no git (`ferramentas/*.py`,
+   `ferramentas/galeria.json`, `site/galeria.*`), como se apagados. As
+   fotos de `site/images/` ficam, porque o git as ignora:
    ```
    git stash push -u -m "estado de 12/10, igual a comic-simples~1"
    git checkout comic-simples
