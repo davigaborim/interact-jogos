@@ -87,6 +87,49 @@ jogos ficam sem CSP porque montam HTML com `style=""`.
 
 Interact não está no site; se for entrar, é pelas regras do Brand Center.
 
+## Versão COMIC (branch `comic-simples`, 23/12/2026)
+
+Menos coisa até a COMIC (14/01/2027), para quem chega pelo grupo do WhatsApp
+jogar logo:
+
+- **Entrada em um passo**: só nome e distrito. O clube saiu do formulário;
+  quem já tinha clube não perde (o servidor só troca o clube se ele vier).
+- **"Como jogar" não abre sozinho** no Termo, no Mais ou Menos e na
+  Memória. O botão continua no topo.
+- **Jogos no hub**: Termo (cartão largo, o jogo do dia), Mais ou Menos e
+  Memória. O cartão dos Vagalumes saiu (a Semana Mundial passou; a página
+  `/jogos/vagalumes` continua no ar e os km dela continuam contando). A
+  lista "Na fila" saiu. O treino de Oratória ficou.
+- **Contagem para a COMIC** na abertura ("Faltam N dias para a COMIC
+  Nossas Raízes"), pela data de Brasília que vem do `/api/dia`. Some
+  depois de 17/01.
+- **Ranking**: um seletor só (Distritos | Interactianos), sempre o
+  acumulado. O "Hoje/Geral" saiu. Nas páginas dos jogos abre em
+  Distritos e é o ranking de todos os jogos (antes era o de cada jogo).
+- **Convite do Instagram** abre só na primeira partida do aparelho
+  (`localStorage`, chave `jogos-interact.instagram-convidado`).
+
+O primeiro commit da branch (`ed63be3`) é o que estava sem commit na
+master e já está no ar desde 12/10; o segundo é a versão COMIC.
+
+**Publicar a branch** (só com o ok do Davi):
+
+1. Na pasta principal, guardar o que está sem commit (é igual ao primeiro
+   commit da branch; conferir com `git diff --stat comic-simples~1` antes)
+   e trocar de branch. As fotos de `site/images/` ficam, porque o git as
+   ignora:
+   ```
+   git stash push -u -m "estado de 12/10, igual a comic-simples~1"
+   git checkout comic-simples
+   ```
+2. `node servidor.js` e conferir `/jogos/` e um jogo no celular.
+3. Seguir "Publicar na Hostinger" abaixo, a partir dessa pasta.
+4. Depois de no ar: `git checkout master && git merge comic-simples`, e o
+   push só se ele pedir (o repo é público). O stash pode ser apagado.
+
+O MCP da Hostinger pede login de novo de tempos em tempos
+(`authenticate`/`complete_authentication`); sem ele não há upload.
+
 ## Publicar na Hostinger
 
 No ar em **interact.velocg.com.br** desde 20/09/2026, como um site à parte
@@ -140,7 +183,7 @@ PORT=4000 node servidor.js
 | `dados/censo.json` | Os números do censo em grupos comparáveis |
 | `dados/distritos.json` | Os 31 distritos; `onde` só preenchido onde tinha fonte; `lat`/`lon` da cidade de referência, **`aprox: true` onde foi chute** (usado só para pôr o vagalume no mapa) |
 | `dados/brasil.json` | Contorno do Brasil já projetado em SVG 400x400 (de johan/world.geo.json, equiretangular) |
-| `publico/comum.js` | O que toda página usa: jogador (localStorage), chamada à API, diálogo de entrada, o ranking (qualquer `<div data-ranking data-ranking-jogo="termo">` vira um painel com Hoje/Geral e Interactianos/Distritos), ícones, `mostrarResultado` (mostra o resultado e, se a partida acabou agora, abre o convite do Instagram `#dlg-instagram`), `compartilhar`, contagem |
+| `publico/comum.js` | O que toda página usa: jogador (localStorage), chamada à API, diálogo de entrada, o ranking (qualquer `<div data-ranking>` vira um painel com Distritos/Interactianos, acumulado; `data-ranking-jogo` filtra um jogo e `data-ranking-grupo` escolhe a aba inicial), ícones, `mostrarResultado` (mostra o resultado e, na primeira partida do aparelho, abre o convite do Instagram `#dlg-instagram`), `compartilhar`, contagem |
 | `publico/index.html` + `hub.js` | O hub: os cartões dos jogos com o estado do dia, a corrida (`/api/trem`) com o seu trem e o ranking do lado, o treino e a fila. As bolinhas, a inclinação dos cartões e os números que contam também moram aqui |
 | `publico/termo.*`, `censo.*`, `memoria.*`, `vagalumes.*`, `oratoria.*` | Cada jogo: uma página e um script |
 | `ferramentas/semear-teste.js` | Enche o banco com 15 jogadores fictícios para demo (apaga o que existia; nunca no servidor publicado) |
@@ -164,7 +207,8 @@ apaga sem querer: apagou, zera o placar e todo mundo entra de novo.
   invisível `#entrada-movel`; acento e ç viram a letra base) e o botão
   "Usar o teclado do celular" esconde o da tela (preferência no
   `localStorage`, chave `jogos-interact.teclado-do-celular`).
-- Identidade: nome + distrito (+ clube opcional). O servidor devolve um `id`
+- Identidade: nome + distrito (o clube saiu da entrada na versão COMIC; o
+  campo continua no servidor). O servidor devolve um `id`
   que fica no `localStorage`. Sem senha. Quem limpar o navegador vira outra
   pessoa no placar.
 - Distrito **soma** os pontos de todo mundo (de propósito: premia quem traz

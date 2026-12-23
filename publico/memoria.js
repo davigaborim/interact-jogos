@@ -185,9 +185,7 @@
   $("#btn-treino").addEventListener("click", comecarTreino);
   $("#btn-ajuda").addEventListener("click", () => $("#dlg-ajuda").showModal());
 
-  Jogos.garantirJogador(async (jogador, dados) => {
-    const primeiraVez = !dados;
-    if (!(await Jogos.insistir(carregar, aviso))) return;
-    if (primeiraVez) $("#dlg-ajuda").showModal();
-  });
+  // O "Como jogar" não abre mais sozinho: a nota embaixo do tabuleiro diz
+  // que o relógio começa na primeira carta.
+  Jogos.garantirJogador(() => Jogos.insistir(carregar, aviso));
 })();

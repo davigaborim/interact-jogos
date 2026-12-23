@@ -133,9 +133,6 @@
   $("#opcao-b").addEventListener("click", () => responder("b"));
   $("#btn-ajuda").addEventListener("click", () => $("#dlg-ajuda").showModal());
 
-  Jogos.garantirJogador(async (jogador, dados) => {
-    const primeiraVez = !dados;
-    if (!(await Jogos.insistir(carregar, aviso))) return;
-    if (primeiraVez) $("#dlg-ajuda").showModal();
-  });
+  // O "Como jogar" não abre mais sozinho: a pergunta já diz o que fazer.
+  Jogos.garantirJogador(() => Jogos.insistir(carregar, aviso));
 })();

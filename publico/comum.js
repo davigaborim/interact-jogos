@@ -6,7 +6,8 @@
 // Expõe window.Jogos = { api, jogador, garantirJogador, jogadorSeHouver, abrirEntrada,
 // montarRanking, atualizarRanking, mostrarResultado, compartilhar, icone,
 // contagem, esc, avisar, revelar }. Quando uma partida termina, o resultado
-// aparece na lateral e um convite para seguir o clube no Instagram abre.
+// aparece na lateral e, na primeira vez, um convite para seguir o clube no
+// Instagram abre.
 // Cada jogo usa o que precisa.
 
 window.Jogos = (() => {
@@ -85,9 +86,6 @@ window.Jogos = (() => {
           <label>Distrito
             <select name="distrito" required id="sel-distrito"><option value="">Escolha</option></select>
           </label>
-          <label>Clube <span class="mudo">(opcional)</span>
-            <input name="clube" maxlength="40" placeholder="Interact Club de">
-          </label>
           <p class="erro" id="erro-entrar"></p>
           <button class="botao primario" type="submit">Entrar</button>
           <button class="botao discreto" type="button" id="btn-agora-nao">Agora não</button>
@@ -129,7 +127,6 @@ window.Jogos = (() => {
           id: jogador ? jogador.id : salvo && salvo.id,
           nome: form.nome.value,
           distrito: form.distrito.value,
-          clube: form.clube.value,
         });
         salvarJogador(saida.jogador);
         $("#dlg-entrar").close();
@@ -161,7 +158,6 @@ window.Jogos = (() => {
     if (preencher) {
       form.nome.value = preencher.nome || "";
       form.distrito.value = preencher.distrito || "";
-      form.clube.value = preencher.clube || "";
     }
     $("#erro-entrar").textContent = "";
     const dlg = $("#dlg-entrar");
@@ -224,30 +220,28 @@ window.Jogos = (() => {
 
   // ---------- ranking ----------
   //
-  // <div data-ranking data-ranking-jogo="termo" data-ranking-grupo="jogadores"></div>
+  // <div data-ranking data-ranking-grupo="jogadores"></div>
   // Sem data-ranking-jogo é o ranking de todos os jogos. Fica sempre
-  // visível; "Hoje/Geral" e "Interactianos/Distritos" trocam na hora.
+  // visível. Versão COMIC: um seletor só, Distritos ou Interactianos, e
+  // sempre o acumulado até a COMIC (o "Hoje" saiu: de manhã ele ficava
+  // vazio e parecia que ninguém jogava).
 
   const VISIVEIS = 10;
 
   function criarRanking(el) {
     const jogo = el.dataset.rankingJogo || "";
-    let periodo = "hoje";
-    let grupo = el.dataset.rankingGrupo || "jogadores";
+    const periodo = "geral";
+    let grupo = el.dataset.rankingGrupo || "distritos";
     let dados = null;
 
     el.innerHTML = `
       <section class="ranking" aria-label="Ranking">
         <header class="ranking-cabeca">
           <h3><i></i>Ranking</h3>
-          <div class="segmento" role="tablist" aria-label="Período">
-            <button type="button" role="tab" data-periodo="hoje" aria-selected="true">Hoje</button>
-            <button type="button" role="tab" data-periodo="geral" aria-selected="false">Geral</button>
-          </div>
         </header>
         <div class="segmento largo" role="tablist" aria-label="Agrupar por">
-          <button type="button" role="tab" data-grupo="jogadores" aria-selected="false">Interactianos</button>
           <button type="button" role="tab" data-grupo="distritos" aria-selected="false">Distritos</button>
+          <button type="button" role="tab" data-grupo="jogadores" aria-selected="false">Interactianos</button>
         </div>
         <ol class="ranking-lista"><li class="vazio">Carregando</li></ol>
         <footer class="ranking-pe"><span class="nota"></span><button type="button" class="link" data-trocar>Trocar nome ou distrito</button></footer>
@@ -257,10 +251,7 @@ window.Jogos = (() => {
     const nota = el.querySelector(".nota");
 
     function marcarAbas() {
-      for (const aba of el.querySelectorAll("[role=tab]")) {
-        if (aba.dataset.periodo) aba.setAttribute("aria-selected", aba.dataset.periodo === periodo);
-        if (aba.dataset.grupo) aba.setAttribute("aria-selected", aba.dataset.grupo === grupo);
-      }
+      for (const aba of el.querySelectorAll("[role=tab]")) aba.setAttribute("aria-selected", aba.dataset.grupo === grupo);
     }
 
     function linha(item, i, maximo) {
@@ -279,7 +270,7 @@ window.Jogos = (() => {
       if (!dados) return;
       const todos = dados[periodo][grupo];
       if (!todos.length) {
-        lista.innerHTML = `<li class="vazio">Ninguém ainda${periodo === "hoje" ? " hoje" : ""}. Manda o link no grupo.</li>`;
+        lista.innerHTML = `<li class="vazio">Ninguém ainda. Manda o link no grupo.</li>`;
         nota.textContent = "";
         return;
       }
@@ -307,11 +298,7 @@ window.Jogos = (() => {
     }
 
     for (const aba of el.querySelectorAll("[role=tab]")) {
-      aba.addEventListener("click", () => {
-        if (aba.dataset.periodo) periodo = aba.dataset.periodo;
-        if (aba.dataset.grupo) grupo = aba.dataset.grupo;
-        desenhar();
-      });
+      aba.addEventListener("click", () => { grupo = aba.dataset.grupo; desenhar(); });
     }
     el.querySelector("[data-trocar]").addEventListener("click", () => abrirEntrada(jogador));
 
@@ -345,9 +332,17 @@ window.Jogos = (() => {
     setTimeout(convidarInstagram, 1600);
   }
 
+  // Uma vez só por aparelho: depois da primeira partida, o convite não
+  // volta a aparecer a cada jogo.
+  const CHAVE_INSTAGRAM = "jogos-interact.instagram-convidado";
+
   function convidarInstagram() {
     const dlg = $("#dlg-instagram");
     if (!dlg || dlg.open || document.querySelector("dialog[open]")) return;
+    try {
+      if (localStorage.getItem(CHAVE_INSTAGRAM)) return;
+      localStorage.setItem(CHAVE_INSTAGRAM, "1");
+    } catch { /* modo anônimo: convida mesmo assim */ }
     dlg.showModal();
   }
 

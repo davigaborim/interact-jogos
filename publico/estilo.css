@@ -289,6 +289,19 @@ button { font-family: inherit; }
 .jogo-cartao .marca-feito svg { width: 14px; height: 14px; }
 .jogo-cartao.jogado .marca-feito { display: grid; animation: surgir 0.4s var(--mola) both; }
 
+/* Versão COMIC: quanto falta, e o Termo como o jogo do dia (cartão largo). */
+.abertura .rumo {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin: 18px 0 0; padding: 8px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.86); font-size: 0.95rem;
+  animation: subir 0.8s 0.15s var(--suave) both;
+}
+.abertura .rumo b { color: var(--gold); font-weight: 500; font-size: 1.15rem; line-height: 1; }
+.jogo-cartao.destaque { grid-column: 1 / -1; border-color: rgba(247, 168, 27, 0.45); background: rgba(255, 255, 255, 0.09); }
+.jogo-cartao.destaque h3 { font-size: 1.7rem; }
+.jogo-cartao.destaque.jogado { border-color: rgba(0, 162, 224, 0.5); }
+
 /* ---- painel (a corrida) ---- */
 
 .painel {
@@ -812,6 +825,7 @@ dialog form > .botao.primario { width: 100%; margin-top: 14px; }
   .topo .marca img { height: 42px; }
   .abertura, .painel, .chao { padding-left: 28px; padding-right: 28px; }
   .treino-grade { grid-template-columns: 1fr 1fr; align-items: start; }
+  .treino-grade.so-um { grid-template-columns: minmax(0, 520px); }
 }
 @media (min-width: 760px) {
   .topo .menu { display: flex; }
@@ -820,6 +834,8 @@ dialog form > .botao.primario { width: 100%; margin-top: 14px; }
   .pagina { grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; padding-top: 100px; }
   .lateral { position: sticky; top: 90px; }
   .jogos { grid-template-columns: repeat(4, 1fr); }
+  .jogo-cartao.destaque { grid-column: span 2; }
+  .jogo-cartao.destaque h3 { font-size: 2.3rem; }
   .painel .miolo { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
   .painel .lateral { position: sticky; top: 90px; }
 }

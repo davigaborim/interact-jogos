@@ -1,7 +1,7 @@
-// O hub: os jogos de hoje (com o estado de cada um), a corrida dos distritos
-// (Trem das Raízes) com o seu trem e o ranking do lado, e o treino. Mais o
-// que dá vida à página: as bolinhas que fogem do dedo, os cartões que
-// inclinam, os números que contam.
+// O hub: quanto falta para a COMIC, os jogos de hoje (com o estado de cada
+// um), a corrida dos distritos (Trem das Raízes) com o seu trem e o ranking
+// do lado, e o treino. Mais o que dá vida à página: as bolinhas que fogem
+// do dedo, os cartões que inclinam, os números que contam.
 
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -210,6 +210,28 @@
     $("#meu-detalhe").textContent = frase;
   }
 
+  // ---------- quanto falta para a COMIC ----------
+  // A data vem do servidor (dia de hoje em Brasília), não do relógio do
+  // celular. Depois da COMIC a linha some.
+
+  const COMIC = "2027-01-14";
+  const COMIC_FIM = "2027-01-17";
+
+  function diasEntre(a, b) {
+    const utc = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+    return Math.round((utc(b) - utc(a)) / 86400000);
+  }
+
+  function desenharRumo(hoje) {
+    const caixa = $("#rumo");
+    const faltam = diasEntre(hoje, COMIC);
+    if (diasEntre(hoje, COMIC_FIM) < 0) { caixa.hidden = true; return; }
+    if (faltam > 1) caixa.innerHTML = `Faltam <b class="mono">${faltam}</b> dias para a COMIC Nossas Raízes`;
+    else if (faltam === 1) caixa.innerHTML = `A COMIC Nossas Raízes começa <b>amanhã</b>`;
+    else caixa.innerHTML = `A COMIC Nossas Raízes <b>começou</b>`;
+    caixa.hidden = false;
+  }
+
   // ---------- estado dos cartões ----------
   // Dourado: ainda dá para jogar hoje. Azul: já jogou. Só isso.
 
@@ -272,7 +294,10 @@
   carregarCorrida();
   // A contagem é de todo mundo; antes só ligava para quem já tinha entrado
   // e o "O dia vira em" ficava sem número.
-  Jogos.api("/api/dia").then((d) => Jogos.contagem($("#contagem"), d.viraEmMs, () => location.reload())).catch(() => {});
+  Jogos.api("/api/dia").then((d) => {
+    desenharRumo(d.data);
+    Jogos.contagem($("#contagem"), d.viraEmMs, () => location.reload());
+  }).catch(() => {});
 
   Jogos.jogadorSeHouver(async (jogador, dados) => {
     if (!dados || !dados.hoje) dados = await Jogos.api(`/api/eu?jogador=${encodeURIComponent(jogador.id)}`);

@@ -212,7 +212,9 @@ function entrar(corpo) {
   let id = jogadorPeloId(corpo.id) ? corpo.id : null;
   if (!id) id = crypto.randomBytes(12).toString("hex");
   const anterior = estado.jogadores[id] || { criadoEm: Date.now() };
-  estado.jogadores[id] = { ...anterior, id, nome, clube, distrito };
+  // A entrada da versão COMIC não pede clube: quem já tinha um não perde.
+  const clubeFinal = corpo.clube === undefined ? anterior.clube || "" : clube;
+  estado.jogadores[id] = { ...anterior, id, nome, clube: clubeFinal, distrito };
   agendarGravacao();
   return { jogador: estado.jogadores[id] };
 }

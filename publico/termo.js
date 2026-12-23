@@ -363,9 +363,7 @@
   // ---------- início ----------
 
   montarTeclado();
-  Jogos.garantirJogador(async (jogador, dados) => {
-    const primeiraVez = !dados;
-    const carregou = await carregarPartida();
-    if (primeiraVez && carregou && !partida.tentativas.length) dlgAjuda.showModal();
-  });
+  // O "Como jogar" não abre mais sozinho: a legenda das cores fica embaixo
+  // da grade e o botão continua no topo para quem quiser.
+  Jogos.garantirJogador(() => carregarPartida());
 })();
