@@ -540,6 +540,9 @@ body.noite .ranking-lista .pos, body.noite .ranking-lista .quem small, body.noit
 }
 /* digitando fica em tinta, não em azul: azul na grade é só "lugar certo" */
 .celula.digitando { border-color: var(--tinta-fraca); transform: scale(1.04); }
+/* a casa marcada da fileira da vez: clica e escreve ali */
+.fileira.da-vez .celula { cursor: pointer; }
+.celula.cursor { border-color: var(--tinta); box-shadow: inset 0 -4px 0 var(--tinta); }
 .celula.certa, .celula.perto, .celula.fora { border-color: transparent; }
 .celula.certa { background: var(--certa); color: #fff; }
 .celula.perto { background: var(--perto); color: var(--tinta); outline: 2px dashed var(--tracejado); outline-offset: -4px; }

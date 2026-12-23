@@ -2,3 +2,9 @@ dados/estado.json
 dados/estado.json.tmp
 .env
 node_modules/
+rascunhos/
+app.zip
+# Fotos do clube: aparecem menores de idade e o GitHub é público. Ficam só
+# na máquina e vão para a Hostinger pelo ferramentas/empacotar.py.
+site/images/*
+!site/images/logo-ic-*.png

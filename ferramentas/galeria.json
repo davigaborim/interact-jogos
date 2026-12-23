@@ -1,0 +1,65 @@
+{
+  "grupos": [
+    {
+      "id": "projetos",
+      "titulo": "Projetos",
+      "texto": "Gestão 2025-26.",
+      "fotos": [
+        { "de": "galeria/projeto-dia-das-criancas-grupo.png", "nome": "projeto-dia-das-criancas", "alt": "Crianças de camiseta amarela e interactianos agachados com a bandeira azul do clube numa quadra coberta", "legenda": "Dia das Crianças, outubro de 2025" },
+        { "de": "galeria/2025-08-31-projeto-visita-ao-asilo-com-o-rotaract.jpg", "nome": "projeto-visita-ao-asilo", "alt": "Interactianos e idosos sentados à mesa pintando desenhos no asilo", "legenda": "Visita ao asilo com o Rotaract, agosto de 2025" },
+        { "de": "galeria/projeto-valorizacao-lilas-mural.jpg", "nome": "projeto-valorizacao-lilas", "alt": "Grupo sentado com a bandeira branca do clube na frente de um mural lilás com marcas de mãos", "legenda": "Valorização Lilás: unidos pela mulher" },
+        { "de": "galeria/projeto-pizzaract.png", "nome": "projeto-pizzaract", "alt": "Interactianos abraçados segurando caixas de pizza", "legenda": "Pizzaract" },
+        { "de": "galeria/projeto-venda-de-doces.jpg", "nome": "projeto-venda-de-doces", "alt": "Doces embalados em cima da toalha azul do Interact Club de Campo Grande Universidade", "legenda": "Venda de doces no evento do Rotary" },
+        { "de": "galeria/projeto-dia-das-criancas-pula-pula.png", "nome": "projeto-dia-das-criancas-pula-pula", "alt": "Dezenas de crianças sentadas na quadra com a bandeira do clube, um pula-pula inflável atrás", "legenda": "Brincadeiras no Dia das Crianças" }
+      ]
+    },
+    {
+      "id": "casa-da-amizade",
+      "titulo": "Na Casa da Amizade",
+      "texto": "Toda semana, aos sábados às 16h, na Rua Eduardo Santos Pereira, 2328.",
+      "fotos": [
+        { "de": "galeria/2026-08-22-reuniao-mesa-diretora.heic", "nome": "reuniao-2026-08-mesa-diretora", "alt": "Mesa diretora com a toalha azul do Interact Club de Campo Grande Universidade", "legenda": "Mesa diretora, agosto de 2026" },
+        { "de": "arquivo/2026-08-22-reuniao-fala-no-pulpito.heic", "nome": "reuniao-2026-08-pulpito", "alt": "Interactiano falando no púlpito durante a reunião", "legenda": "Agosto de 2026" },
+        { "de": "galeria/2026-08-15-reuniao-vista-da-plateia.heic", "nome": "reuniao-2026-08-plateia", "alt": "Reunião vista do fundo da sala, com as cadeiras ocupadas e as bandeiras na frente", "legenda": "Agosto de 2026" },
+        { "de": "galeria/2026-03-21-reuniao-grupo-com-a-bandeira.heic", "nome": "reuniao-2026-03-bandeira", "alt": "Grupo do clube segurando a bandeira branca do Interact", "legenda": "Março de 2026" },
+        { "de": "galeria/2026-03-07-reuniao-grupo-sem-bandeira.heic", "nome": "reuniao-2026-03-grupo", "alt": "Grupo grande de interactianos posando na Casa da Amizade", "legenda": "Março de 2026" },
+        { "de": "topo/2026-01-31-reuniao-grupo-grande-com-a-bandeira.heic", "nome": "reuniao-2026-01-bandeira-azul", "alt": "Interactianos em volta da bandeira azul do clube", "legenda": "Janeiro de 2026" },
+        { "de": "topo/2026-01-24-reuniao-grupo-com-a-bandeira.heic", "nome": "reuniao-2026-01-bandeira-branca", "alt": "Grupo com a bandeira branca do clube na frente da parede azul", "legenda": "Janeiro de 2026" },
+        { "de": "galeria/2025-11-11-reuniao-com-o-rotary.jpg", "nome": "reuniao-2025-11-rotary", "alt": "Interactianos e rotarianos sentados em roda, com a roda do Rotary no centro", "legenda": "Reunião com o Rotary, novembro de 2025" },
+        { "de": "galeria/2025-07-24-reuniao-bandeira-do-brasil-e-roda-do-rotary.heic", "nome": "reuniao-2025-07-bandeiras", "alt": "Interactianos e rotarianos com a bandeira do Brasil e a roda do Rotary", "legenda": "Julho de 2025" },
+        { "de": "topo/2025-07-19-reuniao-grupo-com-a-bandeira-e-cachorros.heic", "nome": "reuniao-2025-07-cachorros", "alt": "Grupo com a bandeira branca do clube e dois cachorros golden deitados na frente", "legenda": "Julho de 2025" },
+        { "de": "galeria/2025-04-26-reuniao-posse-de-quatro-associados.heic", "nome": "reuniao-2025-04-posse", "alt": "Quatro associados na posse, com as bandeiras atrás", "legenda": "Posse de novos associados, abril de 2025" }
+      ]
+    },
+    {
+      "id": "codic-2026",
+      "titulo": "CODIC 2026",
+      "texto": "A conferência do Distrito 4470, de 19 a 21 de junho de 2026.",
+      "fotos": [
+        { "de": "topo/2026-06-20-codic-auditorio-panoramica-comemorando.jpg", "nome": "codic-auditorio-comemorando", "alt": "Panorâmica do auditório lotado, todo mundo de braço para cima, com a bandeira do Interact na frente", "legenda": "O auditório da CODIC" },
+        { "de": "topo/2026-06-20-codic-foto-oficial-todos-os-participantes.jpg", "nome": "codic-foto-oficial-g", "alt": "Foto oficial com todos os participantes no auditório", "legenda": "Foto oficial" },
+        { "de": "topo/2026-06-21-codic-clubes-com-bandeiras-bracos-para-cima.jpg", "nome": "codic-clubes-com-bandeiras", "alt": "Vários clubes juntos com as bandeiras, de braço para cima, na frente do painel da CODIC", "legenda": "Os clubes do distrito juntos" },
+        { "de": "galeria/2026-06-20-codic-noite-de-gala-grupo.jpg", "nome": "codic-noite-de-gala", "alt": "Grupo arrumado para a noite de gala na frente do painel da CODIC", "legenda": "Noite de gala" },
+        { "de": "galeria/2026-06-20-codic-apresentacao-de-projeto-alointeract.jpg", "nome": "codic-projeto-banner", "alt": "Interactiana ao lado do banner de um projeto", "legenda": "Apresentação de projeto" },
+        { "de": "galeria/2026-06-20-codic-grupo-comemorando-no-palco.jpg", "nome": "codic-palco-comemorando", "alt": "Grupo comemorando no palco", "legenda": "No palco" },
+        { "de": "galeria/2026-06-19-codic-dinamica-em-roda.jpg", "nome": "codic-dinamica-em-roda", "alt": "Interactianos de mãos dadas numa dinâmica em roda no salão", "legenda": "Dinâmica em roda" },
+        { "de": "galeria/2026-06-20-codic-grupo-ao-por-do-sol.jpg", "nome": "codic-por-do-sol", "alt": "Grupo ao ar livre com o pôr do sol atrás", "legenda": "Fim de tarde" },
+        { "de": "galeria/2026-06-20-codic-meninas-sorrindo-na-plateia.jpg", "nome": "codic-plateia-sorrindo", "alt": "Participantes sorrindo nos bancos da plateia", "legenda": "" },
+        { "de": "galeria/2026-06-20-codic-fala-no-palco.JPG", "nome": "codic-fala-no-palco", "alt": "Interactiano falando ao microfone no palco, com a bandeira do clube na mesa", "legenda": "Fala no palco" },
+        { "de": "galeria/2026-06-20-codic-apresentacao-no-palco.jpg", "nome": "codic-apresentacao-no-palco", "alt": "Duas participantes apresentando no palco", "legenda": "" },
+        { "de": "galeria/2026-06-20-codic-oficina-de-pulseiras.jpg", "nome": "codic-oficina-de-pulseiras", "alt": "Mãos montando pulseiras de miçanga", "legenda": "Oficina de pulseiras" },
+        { "de": "galeria/2026-06-19-codic-grupo-de-camisa-do-brasil.jpg", "nome": "codic-camisa-do-brasil", "alt": "Turma sorrindo entre os bancos do auditório, alguns de camisa do Brasil", "legenda": "" },
+        { "de": "galeria/2026-06-20-codic-roda-de-conversa-ao-ar-livre.jpg", "nome": "codic-roda-de-conversa", "alt": "Roda de conversa ao ar livre, debaixo de uma cobertura", "legenda": "Roda de conversa" },
+        { "de": "galeria/2026-06-20-codic-trio-com-picole.jpg", "nome": "codic-picole", "alt": "Três participantes sorrindo ao ar livre, com picolé na mão", "legenda": "" },
+        { "de": "galeria/2026-06-20-codic-grupo-no-palco.jpg", "nome": "codic-grupo-no-palco", "alt": "Grupo posado no palco, com o painel da CODIC atrás", "legenda": "" },
+        { "de": "galeria/2026-06-21-codic-abraco-coletivo.jpg", "nome": "codic-abraco-coletivo", "alt": "Abraço coletivo no salão", "legenda": "Abraço coletivo" },
+        { "de": "galeria/2026-06-20-codic-plateia-no-auditorio.jpg", "nome": "codic-plateia", "alt": "Plateia cheia no auditório", "legenda": "" },
+        { "de": "galeria/2026-06-21-codic-grupo-ao-sol.heic", "nome": "codic-grupo-ao-sol", "alt": "Quatro amigos ao sol no gramado do local do evento", "legenda": "" },
+        { "de": "arquivo/2026-06-20-codic-desfile-de-bandeira.jpg", "nome": "codic-desfile-de-bandeira", "alt": "Duas interactianas desfilando com a bandeira de um clube", "legenda": "Desfile das bandeiras" },
+        { "de": "arquivo/2026-06-20-codic-noite-de-gala-meninas.jpg", "nome": "codic-gala-meninas", "alt": "Grupo de meninas arrumadas para a noite de gala", "legenda": "" },
+        { "de": "arquivo/2026-06-19-codic-dinamica-trenzinho.jpg", "nome": "codic-trenzinho", "alt": "Participantes em fila numa dinâmica de trenzinho", "legenda": "" },
+        { "de": "arquivo/2026-06-21-codic-certificados.jpg", "nome": "codic-certificados", "alt": "Grupo mostrando os certificados da CODIC", "legenda": "Certificados" }
+      ]
+    }
+  ]
+}

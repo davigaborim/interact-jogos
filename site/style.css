@@ -71,8 +71,6 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 18px; }
 .pilula--ouro:hover { background: var(--gold-claro); }
 .pilula--azul { background: var(--azure); color: #fff; }
 .pilula--azul:hover { background: var(--royal); }
-.pilula--escura { background: var(--navy); color: #fff; }
-.pilula--escura:hover { background: var(--royal); }
 
 /* ---- topo ---- */
 
@@ -192,6 +190,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 18px; }
   color: var(--gold); font-weight: 600; text-decoration: none;
   border-bottom: 2px solid rgba(247, 168, 27, 0.4); padding-bottom: 2px;
 }
+.projetos__links { display: flex; flex-wrap: wrap; gap: 14px 32px; }
 .projetos__mais:hover { border-bottom-color: var(--gold); }
 
 /* ---- jogos (claro) ---- */
@@ -231,11 +230,82 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); margin-bottom: 18px; }
   background: rgba(255, 255, 255, 0.55); border-radius: 16px; border-left: 4px solid var(--navy);
 }
 .participe__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
-.participe__mapa-link { color: var(--tinta); font-weight: 600; text-underline-offset: 4px; }
+/* links de texto, não botão: o único botão de WhatsApp é a bolinha verde */
+.participe__link {
+  color: var(--tinta); font-weight: 600; font-size: 1.05rem;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  text-decoration-color: rgba(14, 27, 51, 0.35); transition: text-decoration-color 0.2s;
+}
+.participe__link:hover { text-decoration-color: var(--navy); }
 .participe__mapa {
   width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 24px; display: block;
   background: rgba(255, 255, 255, 0.4); box-shadow: 0 24px 50px -30px rgba(14, 27, 51, 0.6);
 }
+
+/* ---- página da galeria ---- */
+
+.galeria-topo {
+  color: #fff;
+  background:
+    radial-gradient(60% 120% at 90% 0%, rgba(0, 162, 224, 0.4), transparent 70%),
+    linear-gradient(160deg, var(--royal), var(--navy));
+}
+.galeria-topo__dentro { max-width: 1200px; margin: 0 auto; padding: clamp(44px, 7vw, 80px) var(--lado); }
+.galeria-topo h1 { font-size: clamp(2.4rem, 5.6vw, 4.2rem); }
+.galeria-topo p { margin-top: 12px; font-size: 1.15rem; color: rgba(255, 255, 255, 0.8); max-width: 52ch; }
+
+.galeria-pagina { max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--lado) clamp(56px, 8vw, 96px); }
+.mosaico + .mosaico { margin-top: clamp(48px, 7vw, 80px); }
+.mosaico__texto { color: var(--tinta-fraca); font-size: 1.05rem; max-width: 60ch; margin: -6px 0 24px; }
+/* colunas que se encaixam pela altura de cada foto */
+.mosaico__grade { columns: 3 260px; column-gap: 16px; }
+.mosaico__item { break-inside: avoid; margin: 0 0 16px; }
+.mosaico__item a { display: block; border-radius: 18px; overflow: hidden; background: var(--fundo); }
+.mosaico__item img { width: 100%; height: auto; display: block; transition: transform 0.4s; }
+.mosaico__item a:hover img { transform: scale(1.03); }
+.mosaico__item figcaption { font-size: 0.9rem; color: var(--tinta-fraca); margin-top: 8px; line-height: 1.4; }
+
+.foto-cheia {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; background: rgba(6, 14, 30, 0.94); color: #fff;
+  touch-action: pan-y; /* o deslizar para os lados fica com a galeria */
+}
+.foto-cheia[open] { display: grid; place-items: center; }
+.foto-cheia::backdrop { background: rgba(6, 14, 30, 0.6); }
+.foto-cheia figure { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 56px 16px 24px; }
+.foto-cheia img { max-width: min(100%, 1400px); max-height: calc(100dvh - 140px); width: auto; height: auto; border-radius: 14px; }
+.foto-cheia figcaption { font-size: 0.95rem; color: rgba(255, 255, 255, 0.8); text-align: center; max-width: 60ch; }
+.foto-cheia button {
+  position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, 0.12); color: #fff; transition: background 0.2s;
+}
+.foto-cheia button:hover { background: rgba(255, 255, 255, 0.24); }
+.foto-cheia button svg { width: 22px; height: 22px; }
+.foto-cheia__fechar { top: 14px; right: 14px; }
+.foto-cheia__seta { top: 50%; translate: 0 -50%; }
+.foto-cheia__seta--antes { left: 14px; }
+.foto-cheia__seta--depois { right: 14px; }
+@media (max-width: 640px) {
+  .mosaico__grade { columns: 2; column-gap: 10px; }
+  .mosaico__item { margin-bottom: 10px; }
+  .mosaico__item a { border-radius: 12px; }
+  .mosaico__item figcaption { font-size: 0.8rem; margin-top: 5px; }
+  .foto-cheia__seta { top: auto; bottom: 18px; translate: none; }
+  .foto-cheia__seta--antes { left: calc(50% - 60px); }
+  .foto-cheia__seta--depois { right: calc(50% - 60px); }
+  .foto-cheia figure { padding-bottom: 84px; }
+  .foto-cheia img { max-height: calc(100dvh - 190px); }
+}
+
+.topo__menu a[aria-current="page"] { color: var(--tinta); }
+
+/* ---- 404: servida em qualquer endereço errado ---- */
+
+.perdido { min-height: 100dvh; display: grid; place-content: center; gap: 28px; padding: 32px 16px; text-align: center; }
+.perdido img { height: 44px; width: auto; margin: 0 auto; }
+.perdido h1 { margin: 0; }
+.perdido .acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
 /* ---- WhatsApp: a única bolinha verde, sem rótulo e sem pulsar ---- */
 

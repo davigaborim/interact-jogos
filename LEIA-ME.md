@@ -10,8 +10,8 @@ mesmo servidor. O site tem botão para os jogos; os jogos linkam de volta.
 e foi refeito em 11/10/2026: mesmas fontes do `/jogos` (Bricolage Grotesque,
 Instrument Sans, DM Mono), cores do Brand Center, sem JS. Seções: hero com
 foto do clube e botão "Jogar", Quem somos com o cartão "Todo sábado 16:00",
-galeria de projetos, Jogos do Interact e o convite para conhecer uma reunião.
-Também tem `404.html` (o servidor a devolve para qualquer página que não
+três fotos com link para `/galeria` (a galeria inteira mora lá), Jogos do
+Interact e o convite para conhecer uma reunião, com mapa. Também tem `404.html` (o servidor a devolve para qualquer página que não
 existe), `robots.txt` e `sitemap.xml`.
 
 O texto só diz o que está confirmado no Instagram do clube (Distrito 4470,
@@ -19,11 +19,16 @@ gestão 2026-27, sábado 16h, lema "Crie impacto duradouro"). O que ainda falta:
 
 | O que | Onde | Trocar por |
 |---|---|---|
-| Fotos em resolução boa | `site/images/*.webp` | hoje são recortes de 320 a 490 px das páginas dos jornais do clube no Instagram (julho e agosto de 2026); trocar pelos originais, mesmos nomes. A do hero também tem `.jpg` para o `og:image` |
 | Rotary padrinho | `#quem-somos` em `site/index.html` | não está no texto porque não foi confirmado |
-| Local das reuniões | seção `#participe` | hoje diz "a gente te conta onde" |
-| Contato | `#participe` e rodapé | hoje vai para o Instagram; trocar por `wa.me/…` se o clube quiser |
 | Data de fundação, número de membros | Quem somos | não está no texto porque não sei |
+
+**Fotos.** As originais ficam fora do repo (`Desktop\fotos-interact-cgu`, com
+`LISTA.md`). Da home: `python -P -E ferramentas/converter.py <origem> site/images/<nome>.webp <largura>`
+(com `1200 630` no fim gera o JPG do `og:image`). Da página `/galeria`: editar
+`ferramentas/galeria.json` e rodar `python -P -E ferramentas/galeria.py ferramentas/galeria.json <pasta-das-originais>`,
+que gera `site/images/galeria/*-p.webp` e `*-g.webp` e reescreve a grade entre
+os marcadores do `galeria.html`. Os dois scripts copiam só os pixels: o GPS
+das fotos de celular não vai para o site. Precisa de Pillow e pillow-heif.
 
 ## Jogos
 
@@ -68,6 +73,18 @@ fogem do dedo, os cartões inclinam com o mouse e as seções aparecem ao rolar
 (`.revelar`); tudo desliga com `prefers-reduced-motion`. **Nenhum emoji** em lugar
 nenhum, nem no texto de compartilhar (usa blocos `▓▒░`). **Nenhum
 mini-título em cima do título** (o "eyebrow"): o Davi cortou em 20/09. O logo oficial do
+**WhatsApp.** O número fica só em `servidor.js` (`WHATSAPP`). Todo botão do
+site aponta para `/whatsapp?de=<lugar>` (`site`, `reuniao`, `galeria`,
+`perdido`), que soma o clique em `cliques` no `estado.json` e redireciona
+para o `wa.me` com a mensagem daquele lugar (`MENSAGENS_DO_ZAP`). O único
+botão verde é a bolinha; "Mandar mensagem antes de ir" é link de texto.
+
+**Cabeçalhos.** Toda resposta leva nosniff, Referrer-Policy, X-Frame-Options,
+Permissions-Policy (câmera e microfone liberados para o treino de oratória)
+e HSTS. As páginas de `site/` levam também uma CSP (`CSP_DO_SITE`): sem
+script nem estilo inline, fontes do Google, `frame-src` do Google Maps. Os
+jogos ficam sem CSP porque montam HTML com `style=""`.
+
 Interact não está no site; se for entrar, é pelas regras do Brand Center.
 
 ## Publicar na Hostinger
@@ -77,12 +94,15 @@ no mesmo plano (`order 1009837828`, usuário `u692531946`). O `velocg.com.br`
 não foi tocado; para desfazer tudo é apagar o site
 `interact.velocg.com.br` no hPanel (ou `hosting_deleteWebsiteV1`).
 
-Cada publicação é um zip do `git HEAD` (sem `dados/estado.json`, sem
-`node_modules`) enviado por TUS e um build Node "other" com entrada
-`servidor.js`, Node 22, sem script de build:
+Cada publicação é um zip da pasta, montado por `ferramentas/empacotar.py`:
+o que o git conhece (com as mudanças ainda sem commit) mais as fotos de
+`site/images/`, que o git ignora. `git archive HEAD` não serve mais, porque
+sairia sem as fotos. Fica de fora tudo que o `.gitignore` ignora
+(`dados/estado.json`, `rascunhos/`, `.env`). O zip vai por TUS e um build
+Node "other" com entrada `servidor.js`, Node 22, sem script de build:
 
 ```
-git archive --format=zip -o app.zip HEAD
+python -P -E ferramentas/empacotar.py
 # hosting_generateUploadURLV1 -> url, auth_key, rest_auth_key; POST + PATCH TUS de app.zip
 # hosting_startNode_jsBuildV1: app_type other, entry_file servidor.js, node 22, root ".", output ".", build_script ""
 ```

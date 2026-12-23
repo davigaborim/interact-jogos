@@ -56,11 +56,64 @@ const TIPOS = {
   ".xml": "application/xml; charset=utf-8",
 };
 
+// Vão em toda resposta. O treino de oratória grava com câmera e microfone,
+// por isso os dois ficam liberados para o próprio site.
+const SEGURANCA = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Permissions-Policy": "camera=(self), microphone=(self), geolocation=()",
+  "Strict-Transport-Security": "max-age=31536000",
+};
+
+// A CSP só vai nas páginas do site do clube: os jogos montam HTML com
+// style="" e precisariam de 'unsafe-inline'. O frame-src é o mapa da
+// seção "Venha conhecer uma reunião".
+const CSP_DO_SITE = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "frame-src https://www.google.com https://maps.google.com",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+// O WhatsApp do clube mora só aqui. Todo botão do site aponta para
+// /whatsapp?de=<lugar>, que conta o clique e manda para o wa.me com a
+// mensagem daquele lugar: trocou o número, trocou no site inteiro.
+const WHATSAPP = "5567999268864";
+const MENSAGENS_DO_ZAP = {
+  site: "Oi! Vim pelo site do Interact Club de Campo Grande-Universidade.",
+  reuniao: "Oi! Vi o site do Interact e quero conhecer uma reunião no sábado.",
+  galeria: "Oi! Vim pela galeria do site do Interact Club de Campo Grande-Universidade.",
+  perdido: "Oi! Vim pelo site do Interact Club de Campo Grande-Universidade.",
+};
+
 // ---------- utilidades HTTP ----------
 
 function json(res, codigo, corpo) {
-  res.writeHead(codigo, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+  res.writeHead(codigo, { ...SEGURANCA, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
   res.end(JSON.stringify(corpo));
+}
+
+// Só GET conta: HEAD é robô conferindo o link, não gente.
+function irParaWhatsapp(req, res, de) {
+  const lugar = Object.hasOwn(MENSAGENS_DO_ZAP, de) ? de : "site";
+  if (req.method === "GET") {
+    estado.cliques[lugar] = (estado.cliques[lugar] || 0) + 1;
+    agendarGravacao();
+  }
+  res.writeHead(302, {
+    ...SEGURANCA,
+    Location: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGENS_DO_ZAP[lugar])}`,
+    "Cache-Control": "no-store",
+  });
+  res.end();
 }
 
 function lerCorpo(req) {
@@ -89,7 +142,7 @@ function servirArquivo(res, caminhoPedido) {
   // /jogos sem barra no fim quebraria os caminhos relativos (estilo.css
   // cairia na raiz do site), então manda para /jogos/.
   if (relativo === "/jogos") {
-    res.writeHead(301, { Location: "/jogos/" });
+    res.writeHead(301, { ...SEGURANCA, Location: "/jogos/" });
     return res.end();
   }
   let raiz = SITE;
@@ -99,6 +152,8 @@ function servirArquivo(res, caminhoPedido) {
     if (PAGINAS[relativo]) relativo = "/" + PAGINAS[relativo];
   } else if (relativo === "/") {
     relativo = "/index.html";
+  } else if (!path.extname(relativo)) {
+    relativo += ".html"; // /galeria abre site/galeria.html
   }
   const alvo = path.normalize(path.join(raiz, relativo));
   if (!alvo.startsWith(raiz)) return json(res, 403, { erro: "fora da pasta" });
@@ -109,12 +164,14 @@ function servirArquivo(res, caminhoPedido) {
       if (path.extname(alvo) && path.extname(alvo) !== ".html") return json(res, 404, { erro: "não encontrado" });
       return fs.readFile(path.join(SITE, "404.html"), (e2, pagina) => {
         if (e2) return json(res, 404, { erro: "não encontrado" });
-        res.writeHead(404, { "Content-Type": TIPOS[".html"], "Cache-Control": "no-cache" });
+        res.writeHead(404, { ...SEGURANCA, "Content-Security-Policy": CSP_DO_SITE, "Content-Type": TIPOS[".html"], "Cache-Control": "no-cache" });
         res.end(pagina);
       });
     }
     const ext = path.extname(alvo).toLowerCase();
     res.writeHead(200, {
+      ...SEGURANCA,
+      ...(raiz === SITE && ext === ".html" ? { "Content-Security-Policy": CSP_DO_SITE } : {}),
       "Content-Type": TIPOS[ext] || "application/octet-stream",
       "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
     });
@@ -626,8 +683,10 @@ const servidor = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   try {
     if (url.pathname.startsWith("/api/")) await api(req, res, url);
-    else if (req.method === "GET") servirArquivo(res, url.pathname);
-    else json(res, 405, { erro: "método não permitido" });
+    else if (req.method !== "GET" && req.method !== "HEAD") json(res, 405, { erro: "método não permitido" });
+    else if (url.pathname === "/whatsapp") irParaWhatsapp(req, res, url.searchParams.get("de"));
+    // HEAD também: o Node já manda só os cabeçalhos.
+    else servirArquivo(res, url.pathname);
   } catch (erro) {
     json(res, erro.codigo || 400, { erro: erro.message });
   }
