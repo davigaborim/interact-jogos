@@ -115,13 +115,13 @@ master e já está no ar desde 12/10; o segundo é a versão COMIC.
 **Publicar a branch** (só com o ok do Davi):
 
 1. Na pasta principal, guardar o que está sem commit (é igual ao primeiro
-   commit da branch; conferir com `git diff --stat comic-simples~1` antes)
-   e trocar de branch. O `git diff --stat comic-simples~1` deve listar só
+   commit da branch, `ed63be3`) e trocar de branch. Antes, o
+   `git diff --stat ed63be3` deve listar só
    os 6 arquivos que na master ainda não estão no git (`ferramentas/*.py`,
    `ferramentas/galeria.json`, `site/galeria.*`), como se apagados. As
    fotos de `site/images/` ficam, porque o git as ignora:
    ```
-   git stash push -u -m "estado de 12/10, igual a comic-simples~1"
+   git stash push -u -m "estado de 12/10, igual ao ed63be3"
    git checkout comic-simples
    ```
 2. `node servidor.js` e conferir `/jogos/` e um jogo no celular.
