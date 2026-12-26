@@ -112,6 +112,9 @@ jogar logo:
 O primeiro commit da branch (`ed63be3`) é o que estava sem commit na
 master e já está no ar desde 12/10; o segundo é a versão COMIC.
 
+**No ar desde 26/12/2026**, já juntada na master, com o placar zerado (ver
+"Zerar o placar" abaixo). Os passos abaixo ficam como registro.
+
 **Publicar a branch** (só com o ok do Davi):
 
 1. Na pasta principal, guardar o que está sem commit (é igual ao primeiro
@@ -153,10 +156,28 @@ python -P -E ferramentas/empacotar.py
 ```
 
 **O build apaga a pasta do site inteira.** Por isso o placar mora fora
-dela: variável de ambiente `ESTADO_ARQUIVO=/home/u692531946/domains/interact.velocg.com.br/dados/estado.json`
-(definida com `hosting_replaceNode_jsEnvironmentVariablesV1`; ela é
+dela: variável de ambiente `ESTADO_ARQUIVO=/home/u692531946/domains/interact.velocg.com.br/dados/estado-comic.json`
+(definida com `hosting_nodejs_replace-environment-variables`; ela é
 substituição total, mandar sempre o conjunto inteiro). Sem essa variável
 um deploy zera jogadores e partidas.
+
+### Zerar o placar
+
+Apagar ou esvaziar o arquivo com o app rodando não funciona: cada processo
+guarda o placar na memória e o grava de novo na próxima jogada ou ao
+desligar. O jeito seguro, usado em 26/12/2026:
+
+1. Subir um arquivo novo em `dados/` (fora do `public_html`) só com
+   `{"jogadores":{},"partidas":{},"cliques":{...}}`, copiando os `cliques`
+   do arquivo velho para não perder a contagem dos botões de WhatsApp. O
+   TUS aceita outra pasta trocando `/api/tus/public_html` por `/api/tus/dados`.
+2. Trocar `ESTADO_ARQUIVO` para o arquivo novo. O app reinicia, e os
+   processos velhos gravam o placar antigo no arquivo antigo ao desligar.
+3. Fazer o build.
+
+O placar de teste de antes da COMIC (4 jogadores, 69 km, distrito 4470)
+ficou em `dados/estado.json`, no servidor. Para voltar a ele, basta apontar
+`ESTADO_ARQUIVO` de novo para esse arquivo.
 
 ## Rodar
 
